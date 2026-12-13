@@ -1,6 +1,6 @@
 name: 'Views Vanilla JavaScript Tabs - VVJT'
 type: module
-description: 'Displays Views results as accessible tabs.'
+description: 'Displays Views results as accessible tabs. <a href="https://docs.flashwebcenter.com/vvjt">Documentation</a>, <a href="https://apex.flashwebcenter.com/projects/vvj/vvjt/demo">Live demo</a>'
 core_version_requirement: ^11.3 || ^12
 package: VVJ
 php: 8.3
