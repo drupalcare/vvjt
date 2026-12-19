@@ -77,6 +77,7 @@
      * Writes the active tab (0-based) through the shared state contract.
      *
      * @param {number} index
+     *   The 0-based index of the active tab.
      */
     _writeState(index) {
       this.writeState({
@@ -225,8 +226,11 @@
 
     /**
      * @param {HTMLElement} activeButton
+     *   The tab button to make active.
      * @param {HTMLElement} activePane
+     *   The pane to show.
      * @param {boolean} moveFocus
+     *   TRUE to move keyboard focus to the active tab button.
      */
     _showTab(activeButton, activePane, moveFocus) {
       this._panes.forEach((pane) => {
@@ -266,6 +270,7 @@
      * `vvjt-button-{uid}-{n}` ↔ `vvjt-pane-{uid}-{n}`.
      *
      * @param {HTMLElement} button
+     *   The tab button whose pane is wanted.
      * @return {HTMLElement | null}
      */
     _paneForButton(button) {
@@ -311,6 +316,7 @@
      * Activate a tab by its 1-based index.
      *
      * @param {number} tabIndex
+     *   The 1-based index of the tab to activate.
      * @return {boolean} True if the tab was activated.
      */
     goToTab(tabIndex) {
