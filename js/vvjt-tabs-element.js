@@ -201,13 +201,11 @@
       // Anchor (deeplink) buttons let the hashchange listener handle
       // activation; click is informational. Otherwise prevent default.
       const deeplinkEnabled = this._inner.dataset.deeplinkEnabled === 'true';
-      if (
-        !(
-          deeplinkEnabled &&
-          button.tagName === 'A' &&
-          /** @type {HTMLAnchorElement} */ (button).href
-        )
-      ) {
+      if (!(
+        deeplinkEnabled &&
+        button.tagName === 'A' &&
+        /** @type {HTMLAnchorElement} */ (button).href
+      )) {
         event.preventDefault();
       }
 
