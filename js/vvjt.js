@@ -57,6 +57,7 @@
   Drupal.vvjt.goToTab = (identifier, tabIndex) => {
     const el = getElement(identifier);
     if (!el || typeof el.goToTab !== 'function') {
+      // eslint-disable-next-line no-console
       console.warn(`VVJT: Tabs "${identifier}" not found or not yet hydrated`);
       return false;
     }
