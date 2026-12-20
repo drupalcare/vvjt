@@ -272,6 +272,7 @@
      * @param {HTMLElement} button
      *   The tab button whose pane is wanted.
      * @return {HTMLElement | null}
+     *   The matching pane, or null when none is found.
      */
     _paneForButton(button) {
       if (!this._inner) {
