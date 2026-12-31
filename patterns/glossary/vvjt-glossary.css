@@ -181,6 +181,19 @@
    it: it runs only when motion is allowed. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* overflow: hidden makes these boxes scroll containers, and view() then
+       measures against them instead of the page: the effect never plays. */
+    .vvj-pattern.vvjt.vvj-pattern--vvjt-glossary .vvjt-inner,
+    .vvj-pattern.vvjt.vvj-pattern--vvjt-glossary .tab-panes,
+    .vvj-pattern.vvjt.vvj-pattern--vvjt-glossary .tab-panes .vvjt-pane,
+    .vvj-pattern.vvjt.vvj-pattern--vvjt-glossary .vvjt-pane-inner,
+    .vvj-pattern.vvjt.vvj-pattern--vvjt-glossary .vvj-media {
+      overflow: clip;
+    }
+    /* A clipped box with a ratio grows to its image without this. */
+    .vvj-pattern.vvjt.vvj-pattern--vvjt-glossary .vvj-media {
+      min-height: 0;
+    }
     .vvj-pattern--vvjt-glossary :where(.vvj-media) img {
       animation: vvjt-glossary-drift linear both;
       animation-timeline: view();

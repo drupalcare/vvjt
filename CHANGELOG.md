@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.1.1] — 2026-12-31
+
+### Fixed
+
+- Pattern Glossary: the photo drifts as the page scrolls. Boxes around it cut the effect off from the page scroll. Browsers without scroll-driven animations and visitors who prefer reduced motion see no movement, as before.
+
 ## [2.1.0] — 2026-11-27
 
 First release from the new `2.1.x` branch. Covers everything since 2.0.1, the last published release.
