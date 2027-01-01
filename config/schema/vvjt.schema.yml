@@ -6,12 +6,14 @@ views.style.views_vvjt:
       type: string
       label: 'Animation type'
       constraints:
-        Choice: ['none', 'a-top', 'a-bottom', 'a-left', 'a-right', 'a-zoom', 'a-opacity']
+        Choice:
+          choices: ['none', 'a-top', 'a-bottom', 'a-left', 'a-right', 'a-zoom', 'a-opacity']
     tabs_position:
       type: string
       label: 'Tabs position'
       constraints:
-        Choice: ['top', 'bottom', 'left', 'right']
+        Choice:
+          choices: ['top', 'bottom', 'left', 'right']
     max_width:
       type: integer
       label: 'Maximum width for tab buttons'
@@ -22,7 +24,8 @@ views.style.views_vvjt:
       type: string
       label: 'Responsive breakpoint'
       constraints:
-        Choice: ['576', '768', '992', '1200', '1400']
+        Choice:
+          choices: ['576', '768', '992', '1200', '1400']
     unique_id:
       type: integer
       label: 'Unique identifier for tabs instance'

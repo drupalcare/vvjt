@@ -40,7 +40,7 @@ Behavior runs in a `<vvjt-tabs>` custom element extending `VvjElementBase`.
 - Vertical-tabs collapse breakpoint (576 / 768 / 992 / 1200 / 1400 px)
 - Optional CSS library
 - W3C ARIA APG tab pattern: ArrowLeft/ArrowRight, Home, End, Enter/Space —
-  automatic activation on arrow key
+  automatic activation on arrow key; Up/Down on side tabs
 - Deep linking: shareable URL fragments per tab (`#tabs-products-3`)
 - `[vvjt:field]` and `[vvjt:field:plain]` Views tokens for the **first row** in
   header/footer/empty text when *Use replacement tokens from the first row* is
@@ -59,7 +59,7 @@ Behavior runs in a `<vvjt-tabs>` custom element extending `VvjElementBase`.
 - PHP 8.3 or later
 - Drupal core modules Views (`drupal:views`) and Filter (`drupal:filter`)
 - [VVJ Core](https://www.drupal.org/project/vvj_core) (`drupal/vvj_core`
-  `^2.0.1`), which composer installs for you
+  `^2.1`), which composer installs for you
 
 Optional: the `vvj_patterns` sub-module of `drupal/vvj_core` adds the Pattern
 select to the format settings (see [Patterns](#patterns)), and
@@ -68,11 +68,23 @@ select to the format settings (see [Patterns](#patterns)), and
 
 ## Installation
 
+The `drush` commands here need Drush 13. Without it, enable modules on the
+Extend page, run updates at `/update.php` and clear caches at Configuration >
+Development > Performance.
+
 ```bash
 composer require drupal/vvjt:^2.0
 drush en vvjt
 ```
 
+
+### Upgrading from 2.1
+
+Update [VVJ Core](https://www.drupal.org/project/vvj_core) together with this
+module and clear the cache. What changes for a site, including **Row class** and
+your own template copies, is in the VVJ Core README, "Upgrading from VVJ 2.1.0".
+
+- Up and Down move between side tabs while the tabs are in a column.
 
 ### Upgrading from 1.x
 

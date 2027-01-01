@@ -111,7 +111,7 @@
 
       {# Render the pane #}
       {% set pane %}
-      <div id="{{ pane_id }}" role="tabpanel" data-index="{{ key + 1 }}" aria-hidden="{{ key == 0 ? 'false' : 'true' }}" aria-labelledby="vvjt-button-{{ unique_id }}-{{ key + 1 }}" class="vvjt-pane"{% if vvj_pattern %} tabindex="0"{% endif %}>
+      <div id="{{ pane_id }}" role="tabpanel" data-index="{{ key + 1 }}" aria-hidden="{{ key == 0 ? 'false' : 'true' }}" aria-labelledby="vvjt-button-{{ unique_id }}-{{ key + 1 }}"{{ row.attributes.addClass('vvjt-pane') }}{% if vvj_pattern %} tabindex="0"{% endif %}>
         {{ pane_content|safe_html }}
       </div>
       {% endset %}
@@ -142,7 +142,7 @@
       {% endif %}
       {% if nav_wrap %}</div>{% endif %}
     {% else %}
-      <div class="tab-buttons" role="tablist" aria-label="{{ 'Tab List'|t }}"{% if background_buttons or max_height or vertical_width %} style="{% if background_buttons %} --bg-buttons: {{ background_buttons }};{% endif %}{% if max_height %} --vertical-height: {{ max_height }};{% endif %}{% if vertical_width %} --vertical-width: {{ vertical_width }};{% endif %}"{% endif %}>
+      <div class="tab-buttons" role="tablist" aria-label="{{ 'Tab List'|t }}"{% if tab_layout == 'vertical' %} aria-orientation="vertical"{% endif %}{% if background_buttons or max_height or vertical_width %} style="{% if background_buttons %} --bg-buttons: {{ background_buttons }};{% endif %}{% if max_height %} --vertical-height: {{ max_height }};{% endif %}{% if vertical_width %} --vertical-width: {{ vertical_width }};{% endif %}"{% endif %}>
         <span class="visually-hidden">{{ 'Use the arrow keys to navigate between tabs'|t }}</span>
         {{ buttons|safe_html }}
       </div>

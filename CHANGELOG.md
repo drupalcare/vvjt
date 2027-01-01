@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Row class** works: the class is printed on each tab panel. Tokens in it, and keeping it when the format settings are saved, need a VVJ Core release newer than 2.1.0. A site with its own copy of `views-view-vvjt.html.twig` must add the row attributes to that copy, as in the module's template.
+- Drupal 12 can validate the settings of a view again: the fixed lists of values in the configuration schema use the `choices` form.
+- Keyboard: the Up and Down arrow keys move between side tabs without a Pattern too. The tab list is announced as vertical, and takes these two keys, only while the tabs are in a column; on a small screen, where they become a row, Up and Down scroll the page. This applies to Patterns as well.
+- Keyboard: a key pressed with Alt, Ctrl or Command is left to the browser, for example Alt+Left to go back.
+- Tabs that a script moves in the page keep the open tab, and no longer show two active tabs.
+- Deep linking: two sets of tabs with names that start alike, such as `team` and `team-2`, no longer react to each other's address. This needs a VVJ Core release newer than 2.1.0.
+
 ## [2.1.1] — 2026-12-31
 
 ### Fixed

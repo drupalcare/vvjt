@@ -3,8 +3,8 @@
  * VvjtTabsElement — `<vvjt-tabs>` custom element.
  *
  * Extends `Drupal.Vvj.ElementBase` from `vvj_core`. Implements the W3C
- * ARIA APG tab pattern with keyboard navigation (Left/Right arrows for
- * horizontal tabs; Home/End; Enter/Space activates), aria-selected sync,
+ * ARIA APG tab pattern with keyboard navigation (Left/Right arrows, plus
+ * Up/Down for side tabs; Home/End; Enter/Space activates), aria-selected sync,
  * deep-linking via URL hash. The base class + shared helpers are pulled
  * from the `Drupal.Vvj` namespace — Drupal core's cross-file sharing
  * pattern — with load order guaranteed by the `vvjt` library's
@@ -42,6 +42,7 @@
       this._panes = this._inner.querySelectorAll('.vvjt-pane');
 
       this._initAria();
+      this._watchOrientation();
       this._wireClicks();
       this._wireKeyboard();
       this._updateAriaLabels();
@@ -54,23 +55,65 @@
     // -----------------------------------------------------------------
 
     _initAria() {
+      // The first tab, or after a move in the page the one that was open.
+      const open = this._wasSetUp
+        ? Math.max(
+            0,
+            Array.from(this._buttons).findIndex(
+              (button) => button.getAttribute('aria-selected') === 'true',
+            ),
+          )
+        : 0;
+      this._wasSetUp = true;
       this._buttons.forEach((button, index) => {
-        const isFirst = index === 0;
-        button.setAttribute('aria-selected', isFirst ? 'true' : 'false');
+        const isOpen = index === open;
+        button.setAttribute('aria-selected', isOpen ? 'true' : 'false');
         if (!this._pattern) {
-          button.setAttribute('aria-expanded', isFirst ? 'true' : 'false');
+          button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
-        button.setAttribute('tabindex', isFirst ? '0' : '-1');
-        if (isFirst) {
-          button.classList.add('active');
-        }
+        button.setAttribute('tabindex', isOpen ? '0' : '-1');
+        button.classList.toggle('active', isOpen);
       });
       this._panes.forEach((pane, index) => {
-        const isFirst = index === 0;
-        pane.style.display = isFirst ? 'block' : 'none';
-        pane.setAttribute('aria-hidden', isFirst ? 'false' : 'true');
+        const isOpen = index === open;
+        pane.style.display = isOpen ? 'block' : 'none';
+        pane.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
       });
-      this._writeState(0);
+      this._writeState(open);
+    }
+
+    /**
+     * Keeps `aria-orientation` true to the layout on screen.
+     *
+     * Side tabs become a row when there is little room: at the view's
+     * breakpoint, or at a Pattern's own width. The stylesheet decides that, so
+     * it is read here instead of repeating the breakpoints. The Up and Down
+     * keys follow the attribute.
+     */
+    _watchOrientation() {
+      const list = this._inner?.querySelector('.tab-buttons');
+      if (!list) {
+        return;
+      }
+      const update = () => {
+        const { display, flexDirection } = getComputedStyle(list);
+        if (display.endsWith('flex') && flexDirection.startsWith('column')) {
+          list.setAttribute('aria-orientation', 'vertical');
+        } else if (this._pattern) {
+          list.setAttribute('aria-orientation', 'horizontal');
+        } else {
+          list.removeAttribute('aria-orientation');
+        }
+      };
+      update();
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(update);
+        observer.observe(this);
+        observer.observe(list);
+        this.signal.addEventListener('abort', () => observer.disconnect(), {
+          once: true,
+        });
+      }
     }
 
     /**
@@ -140,14 +183,17 @@
         button.addEventListener(
           'keydown',
           (event) => {
+            // A browser shortcut, such as Alt+Left (Back).
+            if (event.altKey || event.ctrlKey || event.metaKey) {
+              return;
+            }
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
               button.click();
               return;
             }
-            // Pattern instances with vertical tabs also take Up/Down.
+            // Tabs in a column also take Up/Down; see _watchOrientation().
             if (
-              this._pattern &&
               (event.key === 'ArrowUp' || event.key === 'ArrowDown') &&
               this._inner?.querySelector(
                 '.tab-buttons[aria-orientation="vertical"]',
@@ -170,8 +216,7 @@
             ) {
               return;
             }
-            // Tabs are horizontally-navigable per ARIA APG (Left/Right
-            // arrows even when displayed vertically — this matches v1).
+            // Left/Right work in every layout, side tabs included (matches v1).
             handleArrowKeyNav(event, this._buttons, index, {
               horizontal: true,
             });
